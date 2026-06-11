@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Lost Seed of Faron</title>
+<style>
+body{
+margin:0;
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:radial-gradient(circle at top,#1f5c4d,#081b16 70%);
+font-family:Georgia,serif;
+color:white;
+text-align:center;
+padding:20px;
+}
+.card{
+max-width:600px;
+padding:35px;
+border-radius:20px;
+background:rgba(0,0,0,.45);
+border:2px solid #8ff0c7;
+box-shadow:0 0 25px rgba(143,240,199,.4);
+}
+h1{color:#b8ffdb}
+button{
+padding:12px 28px;
+margin:8px;
+border:none;
+border-radius:999px;
+font-size:1rem;
+cursor:pointer;
+font-weight:bold;
+}
+.yes{background:#b8ffdb;color:#062018;}
+.no{background:#23342e;color:white;}
+#message{display:none;margin-top:25px;}
+#countdown{
+font-size:1.8rem;
+margin-top:18px;
+color:#b8ffdb;
+font-weight:bold;
+}
+</style>
+</head>
+<body>
+<div class="card">
+<h1>Quest Available</h1>
+<h2>The Lost Seed of Faron</h2>
+<p>Do you accept this mission?</p>
+
+<button class="yes" onclick="acceptQuest()">Yes</button>
+<button class="no" onclick="declineQuest()">No</button>
+
+<div id="message"></div>
+</div>
+
+<script>
+function acceptQuest(){
+const msg=document.getElementById('message');
+msg.style.display='block';
+
+const target=new Date();
+target.setDate(target.getDate()+3);
+
+msg.innerHTML=`
+<h2>Congratulations!</h2>
+<p>You have started the mission <strong>The Lost Seed of Faron</strong>.</p>
+<p>This Sunday, speak with the Guardian for further details.</p>
+<div id="countdown"></div>
+`;
+
+function updateCountdown(){
+const now=new Date().getTime();
+const distance=target-now;
+
+if(distance<=0){
+document.getElementById('countdown').innerHTML="The adventure begins now.";
+return;
+}
+
+const days=Math.floor(distance/(1000*60*60*24));
+const hours=Math.floor((distance%(1000*60*60*24))/(1000*60*60));
+const minutes=Math.floor((distance%(1000*60*60))/(1000*60));
+
+document.getElementById('countdown').innerHTML=
+days+"d "+hours+"h "+minutes+"m";
+}
+
+updateCountdown();
+setInterval(updateCountdown,1000);
+}
+
+function declineQuest(){
+const msg=document.getElementById('message');
+msg.style.display='block';
+msg.innerHTML="<p>The spirits of Faron will wait...</p>";
+}
+</script>
+</body>
+</html>
