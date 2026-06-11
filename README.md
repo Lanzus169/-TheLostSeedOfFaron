@@ -1,1 +1,1 @@
-# -TheLostSeedOfFaron
+# TheLostSeedOfFaron
