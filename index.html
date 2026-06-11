@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Lost Seed of Faron</title>
+<style>
+:root{
+  --faron:#9fffd2;
+  --aqua:#8ff7ff;
+  --gold:#ffe7a3;
+  --shadow:#071310;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  min-height:100vh;
+  overflow:hidden;
+  font-family:Georgia,"Times New Roman",serif;
+  color:#f4fff9;
+  background:
+    radial-gradient(circle at 50% 0%,rgba(143,247,255,.24),transparent 28%),
+    radial-gradient(circle at 15% 80%,rgba(159,255,210,.18),transparent 35%),
+    linear-gradient(180deg,#163c35 0%,#071613 68%,#020504 100%);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:22px;
+}
+body:before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:
+    linear-gradient(110deg,transparent 0 43%,rgba(159,255,210,.07) 44% 45%,transparent 46%),
+    linear-gradient(250deg,transparent 0 48%,rgba(143,247,255,.06) 49% 50%,transparent 51%);
+  pointer-events:none;
+}
+.particles{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+.particle{
+  position:absolute;
+  width:5px;height:5px;border-radius:50%;
+  background:var(--faron);
+  box-shadow:0 0 16px var(--faron);
+  opacity:.8;
+  animation:floatUp linear infinite;
+}
+@keyframes floatUp{
+  from{transform:translateY(105vh) scale(.5);opacity:0}
+  20%{opacity:.9}
+  to{transform:translateY(-12vh) scale(1.2);opacity:0}
+}
+.card{
+  width:min(680px,100%);
+  min-height:610px;
+  padding:34px 24px;
+  border-radius:28px;
+  border:2px solid rgba(159,255,210,.55);
+  background:rgba(3,18,15,.82);
+  box-shadow:0 0 38px rgba(159,255,210,.28), inset 0 0 28px rgba(143,247,255,.08);
+  text-align:center;
+  position:relative;
+  backdrop-filter:blur(8px);
+}
+.triforce{
+  width:86px;height:76px;margin:0 auto 16px;position:relative;
+  filter:drop-shadow(0 0 14px rgba(255,231,163,.75));
+  animation:pulse 2.5s ease-in-out infinite;
+}
+.tri{position:absolute;width:0;height:0;border-left:23px solid transparent;border-right:23px solid transparent;border-bottom:40px solid var(--gold)}
+.t1{left:20px;top:0}.t2{left:0;top:36px}.t3{left:40px;top:36px}
+@keyframes pulse{50%{transform:scale(1.06);filter:drop-shadow(0 0 22px rgba(255,231,163,1))}}
+.small{letter-spacing:3px;text-transform:uppercase;color:var(--aqua);font-size:.82rem;margin-top:10px}
+h1{font-size:clamp(2.2rem,8vw,4.4rem);line-height:1;margin:12px 0;color:var(--faron);text-shadow:0 0 18px rgba(159,255,210,.65)}
+.subtitle{font-size:1.05rem;color:#d8fff0;margin:0 auto 22px;max-width:520px;line-height:1.6}
+.quest-name{font-size:1.45rem;color:var(--gold);margin:14px 0 28px;text-shadow:0 0 12px rgba(255,231,163,.45)}
+.buttons{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+button{
+  border:none;border-radius:999px;padding:14px 34px;font-weight:bold;font-size:1rem;
+  cursor:pointer;transition:.25s;letter-spacing:1px;
+}
+.accept{background:var(--faron);color:#062018;box-shadow:0 0 18px rgba(159,255,210,.45)}
+.decline{background:#20332e;color:#effff8;border:1px solid rgba(159,255,210,.45)}
+button:hover{transform:translateY(-2px) scale(1.04)}
+#accepted{display:none;animation:fadeIn .8s ease forwards}
+@keyframes fadeIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.accepted-title{font-size:2rem;color:var(--gold);text-shadow:0 0 16px rgba(255,231,163,.7);margin-top:16px}
+.message{font-size:1.05rem;line-height:1.7;color:#f4fff9;max-width:560px;margin:0 auto}
+.aqua{color:var(--aqua);text-shadow:0 0 12px rgba(143,247,255,.75)}
+.countdown{
+  margin:24px auto 0;
+  padding:16px;
+  border-radius:18px;
+  border:1px solid rgba(143,247,255,.45);
+  background:rgba(143,247,255,.08);
+  color:var(--aqua);
+  font-size:clamp(1.3rem,6vw,2rem);
+  font-weight:bold;
+  text-shadow:0 0 14px rgba(143,247,255,.7);
+}
+.objective{
+  margin-top:20px;
+  font-size:.95rem;
+  color:#c9ffee;
+  border-top:1px solid rgba(159,255,210,.25);
+  padding-top:18px;
+}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="particles" id="particles"></div>
+
+<main class="card">
+  <div id="intro">
+    <div class="triforce">
+      <div class="tri t1"></div><div class="tri t2"></div><div class="tri t3"></div>
+    </div>
+    <div class="small">Quest Available</div>
+    <h1>The Lost Seed of Faron</h1>
+    <p class="subtitle">
+      A forgotten trial stirs beneath the forest light.
+      Only one with courage, wonder, and eyes touched by sacred waters may answer.
+    </p>
+    <div class="quest-name">Hero of Aquamarine Eyes</div>
+    <p class="subtitle">Do you accept this mission?</p>
+    <div class="buttons">
+      <button class="accept" onclick="acceptQuest()">Yes</button>
+      <button class="decline" onclick="declineQuest()">No</button>
+    </div>
+  </div>
+
+  <section id="accepted">
+    <div class="triforce">
+      <div class="tri t1"></div><div class="tri t2"></div><div class="tri t3"></div>
+    </div>
+    <div class="accepted-title">QUEST ACCEPTED</div>
+    <p class="message">
+      The spirits of Faron have recognized a new heroine:
+      <br><span class="aqua">the Hero of Aquamarine Eyes.</span>
+      <br><br>
+      You have begun <strong>The Lost Seed of Faron</strong>.
+      <br>
+      This Sunday, speak with the Guardian to receive your first trial.
+    </p>
+    <div class="countdown" id="countdown"></div>
+    <div class="objective">
+      Objective: Recover the Lost Seed of Faron.<br>
+      Reward: ????
+    </div>
+  </section>
+
+  <section id="declined" class="hidden">
+    <div class="accepted-title">The spirits wait...</div>
+    <p class="message">But destiny rarely knocks twice.</p>
+  </section>
+</main>
+
+<script>
+const targetDate = new Date("2026-06-14T00:00:00");
+
+function makeParticles(){
+  const area=document.getElementById("particles");
+  for(let i=0;i<38;i++){
+    const p=document.createElement("span");
+    p.className="particle";
+    p.style.left=Math.random()*100+"%";
+    p.style.animationDuration=(7+Math.random()*9)+"s";
+    p.style.animationDelay=(-Math.random()*12)+"s";
+    p.style.opacity=.25+Math.random()*.65;
+    area.appendChild(p);
+  }
+}
+makeParticles();
+
+function acceptQuest(){
+  document.getElementById("intro").style.display="none";
+  document.getElementById("declined").classList.add("hidden");
+  document.getElementById("accepted").style.display="block";
+  updateCountdown();
+  setInterval(updateCountdown,1000);
+}
+
+function declineQuest(){
+  document.getElementById("intro").style.display="none";
+  document.getElementById("declined").classList.remove("hidden");
+}
+
+function updateCountdown(){
+  const now=new Date().getTime();
+  const distance=targetDate.getTime()-now;
+  const box=document.getElementById("countdown");
+
+  if(distance<=0){
+    box.innerHTML="The first trial has begun.";
+    return;
+  }
+
+  const days=Math.floor(distance/(1000*60*60*24));
+  const hours=Math.floor((distance%(1000*60*60*24))/(1000*60*60));
+  const minutes=Math.floor((distance%(1000*60*60))/(1000*60));
+  const seconds=Math.floor((distance%(1000*60))/1000);
+
+  box.innerHTML=days+"d "+hours+"h "+minutes+"m "+seconds+"s";
+}
+</script>
+</body>
+</html>
